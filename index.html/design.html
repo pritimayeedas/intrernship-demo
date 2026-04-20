@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       #navbar {
+            margin: 0;
+            padding: 0;
+        }
+        #navbar{
+            height: 10vh;
+            width: 100%;
+           /* border: 2px s0lid red;*/
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            gap: 40%;
+            box-shadow: 0px 0px 5px;
+            background-color: black;
+            color: white;
+        }
+        #nav_left{
+           /* border: 2px solid rgb(32,25,2);*/
+           display: flex;
+           align-items: center;
+
+           gap: 10px;
+        }
+        #nav_left img{
+            height: 40px;
+
+        }
+        awASDWQaasddwa  
+        #nav_right{
+           /* border: 2px solid rgb(123,0,255);*/
+           display: flex;
+           gap: 20px;
+
+        }
+        #nav_right a{
+            text-decoration: none;
+            color: white;
+        }
+        #nav_right button{
+            padding: 5px 10px;
+            border-radius: 10px;
+            border: none;
+            background-color: brown;
+            color: white;
+        }
+        #home{
+            height: 90vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url("https://images.pexels.com/photos/50594/sea-bay-waterfront-beach-50594.jpeg");
+
+        }
+        #register{
+            height: 300px;
+            width: 300px;
+            /* border: 2px solid red;*/
+            display: grid;
+            grid-template-rows: repeat(8,11%);
+            gap:1%;
+            grid-template-columns: 90%;
+            justify-content: center;
+            background-color: darkgreen;
+            color: white;
+            border-radius: 20px;
+
+        }
+        #register button{
+            background-color: orangered;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+
+        }
+        #register div{
+            display:grid;
+            grid-template-columns: 90% 10%;
+            background-color: white;
+            color: black;
+
+        }
+        #register div input{
+            border: none;
+            outline: none;
+
+        }
+        #register div i{
+            align-self: center;
+            cursor: pointer;
+        }
+
+        
+         
+
+    
+
+
+    </style>
+</head>
+<body>
+    
+    <div id="navbar">
+        <div id="nav_left">
+            <img src="https://cdn-icons-png.flaticon.com/128/833/833472.png" alt=""/>
+            <h2>NOIR</h2>
+        </div>
+        <div id="nav_right">
+            <a href="#"> Home</a><br>
+            <a href="#"> collection</a><br>
+            <a href="#"> featured</a><br>
+            <a href="#">contact</a><br>
+            <button>Get In Touch</button>
+        </div>
+    </div>
+
+    <div id="home">
+        <div id="register">
+            <h2>registration</h2>
+            <input type="text" placeholder="enter your name"/>
+            <input type="email" placeholder="enter email"/>
+            <input type="number" placeholder="enter your mobile number" id="mob" oninput="Task()"/>
+            <div>
+                <input type="password" placeholder="create password" id="pw" />
+                <i class="fa-solid fa-eye-slash" onclick="pwvisible()" id="pwi"></i>
+            </div>
+            <div>
+              <input type="password" placeholder="create password"  id="cpw" />
+              <i class="fa-solid fa-eye-slash" onclick="cpwvisible()" id="cpwi"></i>
+            </div>
+            <button>Register</button>
+            <p>Already have an account? <a href="">Login</a></p>
+        </div>
+    </div>
+    
+    <script>
+        mobile ="";
+        function Task(){
+            data=mob.value;
+
+            if (data.length <=10){
+                mob.value=data;
+                mobile=data
+            }else{
+                mob.value=mobile;
+
+
+            }
+        }
+        visible= true
+        function pwvisible(){
+            if(visible){
+
+            pw.type='text'
+            visible=false
+            pwi.classname="fa-solid fa-eye"
+            }
+            else{
+                pw.type='password'
+                visible=true
+                pwi.classmate="fa-solid fa-eye-slash"
+            }
+        }
+        
+
+        c_visible= true
+        function cpwvisible(){
+
+            if(visible){
+
+                cpw.type='text'
+                c_visible=false
+                cpwi.classmate="fa-solid fa-eye"
+
+            }
+            else{
+                cpw.type='password'
+                c_visible=true
+                cpwi.classname="fa-solid fa-eye-slash"
+            }
+        }
+        function handleform(){
+            let name_data=name.valuetrim()
+            let email_data=email.value.trim()
+            let mob_data=mob.value.trim()
+            let pw_data=pw.value.trim()
+            let cpw_data=cpw.value.trim()
+
+            console.log(pw_data,cpw_data);
+
+
+            if(name_data && email_data && mob_data && pw_data && cpw_data ){
+                if(pw_data=cpw_data){
+                    alert("form submit successfully")
+                }
+                else{
+                    alret("password mismatchrd")
+                }
+
+            }
+            else{
+                alret("please enter all the field")
+            }
+            }
+        
+
+    </script>
+</body>
+</html>
